@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Reports - Professional Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --success: #28a745;
+            --danger: #dc3545;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(90deg, #2c3e50 0%, #34495e 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            color: #667eea !important;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .navbar-brand i {
+            color: #667eea;
+        }
+
+        .nav-link {
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #667eea !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 8px;
+            color: #667eea !important;
+        }
+
+        /* Header Section */
+        .page-header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header h1 {
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Filter Card */
+        .filter-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary);
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        /* Button Styling */
+        .btn {
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+
+        .btn-outline-secondary, .btn-outline-info, .btn-outline-light {
+            border: 2px solid currentColor;
+        }
+
+        .btn-outline-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-info {
+            color: var(--info);
+            border-color: var(--info);
+        }
+
+        .btn-outline-info:hover {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: var(--info);
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+            transform: translateY(-2px);
+        }
+
+        /* Export Section */
+        .export-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+        }
+
+        .export-section h3 {
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .export-section p {
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-group .btn {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        /* Statistics Cards */
+        .stats-card {
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stats-card.total {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .stats-card.present {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .stats-card.absent {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+        }
+
+        .stats-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .stats-card h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stats-card h5 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .stats-card .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 25px;
+        }
+
+        /* Table Cards */
+        .table-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--primary);
+        }
+
+        .table-card h3 {
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-card h3 i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .table {
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .table thead {
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .table thead th {
+            color: var(--dark);
+            font-weight: 700;
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #dee2e6;
+            transition: all 0.3s ease;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        .table tbody td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .status-present {
+            background: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+
+        .status-absent {
+            background: rgba(220, 53, 69, 0.2);
+            color: #dc3545;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+
+        /* Utility Classes */
+        .invisible {
+            visibility: hidden;
+        }
+
+        .text-muted {
+            color: #6c757d;
+        }
+
+        .fw-bold {
+            font-weight: 700;
+        }
+
+        .fw-semibold {
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 20px;
+            }
+
+            .filter-card {
+                padding: 15px;
+            }
+
+            .export-section {
+                padding: 20px;
+                text-align: center;
+            }
+
+            .export-section h3 {
+                font-size: 1.1rem;
+            }
+
+            .btn-group .btn {
+                min-width: 100%;
+                width: 100%;
+            }
+
+            .stats-card {
+                min-height: 150px;
+            }
+
+            .stats-card h2 {
+                font-size: 2rem;
+            }
+
+            .stats-card i {
+                font-size: 2rem;
+            }
+
+            .table {
+                font-size: 0.85rem;
+            }
+
+            .table thead th, .table tbody td {
+                padding: 10px 5px;
+            }
+
+            .table-card {
+                padding: 15px;
+            }
+
+            .table-card h3 {
+                font-size: 1.1rem;
+                margin-bottom: 15px;
+            }
+
+            .form-control, .form-select {
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-in {
+            animation: slideIn 0.3s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold fs-4" href="{{ url_for('admin') }}">
+            <i class="fas fa-users me-2 text-primary"></i>Attendance Pro
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('admin') }}">
+                        <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active fw-bold" href="{{ url_for('report_page') }}">
+                        <i class="fas fa-chart-bar me-1"></i>Reports
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('attendance_chart', date=selected_date, department=selected_dept) }}">
+                        <i class="fas fa-chart-pie me-1"></i>Charts
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('backup_db') }}">
+                        <i class="fas fa-database me-1"></i>Backup
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('logout') }}">
+                        <i class="fas fa-sign-out-alt me-1"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Main Container -->
+<div class="container-fluid px-4">
+
+    <!-- Header Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="page-header">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="fas fa-file-alt fa-2x text-primary me-3"></i>
+                    <div>
+                        <h1 class="mb-0">Attendance Report</h1>
+                    </div>
+                </div>
+                <p class="text-muted mb-0">
+                    <strong>Date:</strong> {{ selected_date }} | 
+                    <strong>Department:</strong> {{ selected_dept or 'All Departments' }}
+                    {% if search_query %} | <strong>Search:</strong> {{ search_query }}{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show animate-in" role="alert">
+                    <i class="fas fa-exclamation-circle me-2"></i>
+                    <strong>{{ message }}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Advanced Filter Form -->
+    <div class="card filter-card shadow-lg border-0 mb-4">
+        <div class="card-body p-4">
+            <form method="get" class="row g-3 align-items-end">
+                <!-- Date Filter -->
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <label for="date" class="form-label fw-semibold">
+                        <i class="fas fa-calendar-day me-1 text-info"></i>Date
+                    </label>
+                    <input type="date" id="date" name="date" class="form-control" 
+                           value="{{ selected_date }}" required>
+                </div>
+
+                <!-- Department Filter -->
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <label for="department" class="form-label fw-semibold">
+                        <i class="fas fa-building me-1 text-success"></i>Department
+                    </label>
+                    <select id="department" name="department" class="form-select">
+                        <option value="">All Departments</option>
+                        {% for dept in all_departments %}
+                            <option value="{{ dept }}" {% if selected_dept == dept %}selected{% endif %}>
+                                {{ dept }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Search Filter -->
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <label for="search" class="form-label fw-semibold">
+                        <i class="fas fa-search me-1 text-warning"></i>Search Student
+                    </label>
+                    <input type="text" id="search" name="search" class="form-control" 
+                           placeholder="Name or Roll No..." value="{{ search_query }}">
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="col-lg-3 col-md-3 col-sm-6">
+                    <label class="invisible">Actions</label>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary w-100 py-2">
+                            <i class="fas fa-filter me-2"></i>Filter
+                        </button>
+                        <a href="{{ url_for('report_page') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-1"></i>Clear
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Export Section -->
+    <div class="export-section shadow-lg animate-in">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-7 mb-3 mb-md-0">
+                <h3 class="mb-2 fw-bold">
+                    <i class="fas fa-download me-2"></i>Export Reports
+                </h3>
+                <p class="mb-0 opacity-90">Download professional reports in multiple formats</p>
+            </div>
+            <div class="col-lg-6 col-md-5">
+                <div class="btn-group">
+                    <a href="{{ url_for('export_attendance_csv', date=selected_date, department=selected_dept, search=search_query) }}" 
+                       class="btn btn-outline-light border-2" title="Download all records as CSV">
+                        <i class="fas fa-file-csv me-1"></i>CSV All
+                    </a>
+                    <a href="{{ url_for('export_attendance_csv', date=selected_date, department=selected_dept, status='present', search=search_query) }}" 
+                       class="btn btn-success" title="Download present students as CSV">
+                        <i class="fas fa-check-circle me-1"></i>Present
+                    </a>
+                    <a href="{{ url_for('export_attendance_csv', date=selected_date, department=selected_dept, status='absent', search=search_query) }}" 
+                       class="btn btn-danger" title="Download absent students as CSV">
+                        <i class="fas fa-times-circle me-1"></i>Absent
+                    </a>
+                    <a href="{{ url_for('export_attendance_pdf', date=selected_date, department=selected_dept) }}" 
+                       class="btn btn-info fw-bold" title="Download professional PDF report">
+                        <i class="fas fa-file-pdf me-2"></i>PDF Report ⭐
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <!-- Total Students -->
+        <div class="col-xl-4 col-lg-6 col-md-6">
+            <div class="stats-card total">
+                <i class="fas fa-users"></i>
+                <h2>{{ total_students }}</h2>
+                <h5>Total Students</h5>
+                <span class="badge bg-light text-dark px-3 py-2">
+                    {{ selected_dept or 'All Departments' }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Present Students -->
+        <div class="col-xl-4 col-lg-6 col-md-6">
+            <div class="stats-card present">
+                <i class="fas fa-check-circle"></i>
+                <h2>{{ total_present }}</h2>
+                <h5>Present Today</h5>
+                <span class="badge bg-light text-success px-3 py-2">
+                    {% if total_students > 0 %}{{ ((total_present / total_students) * 100) | round(1) }}%{% else %}0%{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <!-- Absent Students -->
+        <div class="col-xl-4 col-lg-6 col-md-6">
+            <div class="stats-card absent">
+                <i class="fas fa-times-circle"></i>
+                <h2>{{ total_absent }}</h2>
+                <h5>Absent Today</h5>
+                <span class="badge bg-light text-danger px-3 py-2">
+                    {% if total_students > 0 %}{{ ((total_absent / total_students) * 100) | round(1) }}%{% else %}0%{% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- All Students Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="table-card">
+                <h3>
+                    <i class="fas fa-list"></i>All Students ({{ all_students_list|length }})
+                </h3>
+                {% if all_students_list %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-barcode me-1"></i>Roll No</th>
+                                    <th><i class="fas fa-user me-1"></i>Name</th>
+                                    <th><i class="fas fa-graduation-cap me-1"></i>Year</th>
+                                    <th><i class="fas fa-building me-1"></i>Department</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in all_students_list %}
+                                    <tr>
+                                        <td><strong>{{ student['roll_no'] }}</strong></td>
+                                        <td>{{ student['name'] }}</td>
+                                        <td><span class="badge bg-info">{{ student['year'] }}</span></td>
+                                        <td>{{ student['department'] }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>No students found</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Present Students Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="table-card">
+                <h3>
+                    <i class="fas fa-check-circle text-success me-2"></i>Present Students ({{ present_students_list|length }})
+                </h3>
+                {% if present_students_list %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-barcode me-1"></i>Roll No</th>
+                                    <th><i class="fas fa-user me-1"></i>Name</th>
+                                    <th><i class="fas fa-graduation-cap me-1"></i>Year</th>
+                                    <th><i class="fas fa-building me-1"></i>Department</th>
+                                    <th><i class="fas fa-check me-1"></i>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in present_students_list %}
+                                    <tr>
+                                        <td><strong>{{ student['roll_no'] }}</strong></td>
+                                        <td>{{ student['name'] }}</td>
+                                        <td><span class="badge bg-info">{{ student['year'] }}</span></td>
+                                        <td>{{ student['department'] }}</td>
+                                        <td>
+                                            <span class="status-badge status-present">
+                                                <i class="fas fa-check-circle me-1"></i>Present
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-smile text-muted"></i>
+                        <p>No present records found for this date</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Absent Students Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="table-card">
+                <h3>
+                    <i class="fas fa-times-circle text-danger me-2"></i>Absent Students ({{ absent_students_list|length }})
+                </h3>
+                {% if absent_students_list %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-barcode me-1"></i>Roll No</th>
+                                    <th><i class="fas fa-user me-1"></i>Name</th>
+                                    <th><i class="fas fa-graduation-cap me-1"></i>Year</th>
+                                    <th><i class="fas fa-building me-1"></i>Department</th>
+                                    <th><i class="fas fa-comment me-1"></i>Reason</th>
+                                    <th><i class="fas fa-times me-1"></i>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for student in absent_students_list %}
+                                    <tr>
+                                        <td><strong>{{ student['roll_no'] }}</strong></td>
+                                        <td>{{ student['name'] }}</td>
+                                        <td><span class="badge bg-warning">{{ student['year'] }}</span></td>
+                                        <td>{{ student['department'] }}</td>
+                                        <td>
+                                            <small>{{ student['reason'] or 'No reason provided' }}</small>
+                                        </td>
+                                        <td>
+                                            <span class="status-badge status-absent">
+                                                <i class="fas fa-times-circle me-1"></i>Absent
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <i class="fas fa-check-double text-muted"></i>
+                        <p>No absent records found for this date</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="row mt-5 mb-4">
+        <div class="col-12 text-center">
+            <p class="text-muted">
+                <i class="fas fa-info-circle me-1"></i>
+                Attendance Management System v1.0 | Last Updated: <span id="lastUpdated"></span>
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Update last updated time
+    document.getElementById('lastUpdated').textContent = new Date().toLocaleString();
+
+    // Auto-dismiss alerts after 5 seconds
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        }, 5000);
+    });
+
+    // Add loading state to export buttons
+    document.querySelectorAll('a[href*="export"]').forEach(button => {
+        button.addEventListener('click', function() {
+            this.classList.add('loading');
+            setTimeout(() => this.classList.remove('loading'), 2000);
+        });
+    });
+
+    // Print function (optional)
+    function printReport() {
+        window.print();
+    }
+
+    // Search functionality
+    document.getElementById('search').addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') {
+            document.querySelector('form').submit();
+        }
+    });
+</script>
+
+</body>
+</html>
